@@ -35,6 +35,7 @@
 #include <Preferences.h>
 #include "hud_ui.h"
 #include "ui_scale.hpp"
+#include "wifi_link.hpp"
 #include <NimBLEDevice.h>
 #include <Timber.h>
 
@@ -604,12 +605,17 @@ void setup()
   scan->setScanCallbacks(new ScanCB());
   scan->setActiveScan(true);
   scan->start(0);
+
+  /* WiFi (optional, set WIFI_SSID in include/wifi_config.h) */
+  wifiStart();
 }
 
 void loop()
 {
   LVGL_EXEC(lv_timer_handler()); // Update the UI
   delay(5);
+
+  wifiLoop();
 
   if (obdDevice && !client)
   {
