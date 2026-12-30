@@ -54,8 +54,8 @@ extern lv_font_t roboto_bold_150_data;
  * Images
  *----------------*/
 
-const void * subaru_logo;
-extern const void * subaru_logo_data;
+const void * fiat_logo;
+extern const void * fiat_logo_data;
 const void * rotation;
 extern const void * rotation_data;
 const void * brightness;
@@ -119,7 +119,7 @@ void hud_ui_init_gen(const char * asset_path)
     /*----------------
      * Images
      *----------------*/
-    subaru_logo = &subaru_logo_data;
+    fiat_logo = &fiat_logo_data;
     rotation = &rotation_data;
     brightness = &brightness_data;
     hud = &hud_data;
@@ -201,7 +201,7 @@ void hud_ui_init_gen(const char * asset_path)
      * While running in the editor skip this step to update the preview when the XML changes */
 #if LV_USE_XML && !defined(LV_EDITOR_PREVIEW)
     /* Register images */
-    lv_xml_register_image(NULL, "subaru_logo", subaru_logo);
+    lv_xml_register_image(NULL, "fiat_logo", fiat_logo);
     lv_xml_register_image(NULL, "rotation", rotation);
     lv_xml_register_image(NULL, "brightness", brightness);
     lv_xml_register_image(NULL, "hud", hud);

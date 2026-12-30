@@ -6,6 +6,10 @@
 
 #include "pins.h"
 
+#ifndef SPI_WRITE_FREQ
+#define SPI_WRITE_FREQ 80000000
+#endif
+
 
 class LGFX : public lgfx::LGFX_Device
 {
@@ -25,7 +29,7 @@ public:
       cfg.spi_host = SPI; // Select the SPI to use ESP32-S2,C3 : SPI2_HOST or SPI3_HOST / ESP32 : VSPI_HOST or HSPI_HOST
       // * Due to the ESP-IDF version upgrade, VSPI_HOST, The HSPI_HOST specification is deprecated, so if you get an error, use SPI2_HOST or SPI3_HOST instead.
       cfg.spi_mode = 0;                       // Set SPI communication mode (0 ~ 3)
-      cfg.freq_write = 80000000;              // SPI time (up to 80MHz, four or five inputs divided by 80MHz to get an integer)
+      cfg.freq_write = SPI_WRITE_FREQ;             // SPI time (up to 80MHz, four or five inputs divided by 80MHz to get an integer)
       cfg.freq_read = 20000000;               // SPI time when connected cfg.spi_3wire = true; // Set true if receiving is done via MOSI pin
       cfg.use_lock = true;                    // Usage lock time setting true
       cfg.dma_channel = SPI_DMA_CH_AUTO;      // Set the DMA channel to use (0=DMA not used / 1=1ch / 2=ch / SPI_DMA_CH_AUTO=automatic setting) // * Due to the ESP-IDF version upgrade, SPI_DMA_CH_AUTO (automatic setting) is now recommended for the DMA channel. Specifying 1ch or 2ch is no longer recommended.
@@ -77,6 +81,7 @@ public:
       _panel_instance.setLight(&_light_instance); // Sets the backlight to the panel.
     }
 
+    if (I2C_SDA >= 0) // skipped when the module has no touch
     { // Sets touchscreen control. (Delete if not needed)
 
       auto cfg = _touch_instance.config();
@@ -99,6 +104,13 @@ public:
     }
 
     setPanel(&_panel_instance); // Set the panel to use.
+  }
+
+  // HUD mirroring: 0 = none, 1 = X, 2 = Y, 3 = XY (touch coordinates follow)
+  void setFlipMode(uint8_t mode)
+  {
+    static const uint8_t rotations[] = {0, 6, 4, 2}; // LovyanGFX rotations 4-7 are mirrored
+    setRotation(rotations[mode & 3]);
   }
 };
 

@@ -30,7 +30,7 @@
 
 	<images>
 		<!-- Add <file> or <data> tags here -->
-		<data name="subaru_logo" src_path="images/subaru_logo.png" color_format="rgb565a8" />
+		<data name="fiat_logo" src_path="images/fiat_logo.png" color_format="rgb565a8" />
 		<data name="rotation" src_path="images/rotation.png" color_format="rgb565a8" />
 		<data name="brightness" src_path="images/brightness.png" color_format="rgb565a8" />
 		<data name="hud" src_path="images/hud.png" color_format="rgb565a8" />

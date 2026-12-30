@@ -95,6 +95,56 @@
 
 #define LV_BUFFER_SIZE (SCREEN_WIDTH * 40)
 
+#elif ESP32C6_GC9A01
+
+// Waveshare 1.28" round LCD (GC9A01 display, CST816S touch) wired to an ESP32-C6-DevKitC-1.
+// Avoid GPIO 4, 5, 8, 9, 15 (boot strapping), 12, 13 (USB) and 16, 17 (UART).
+//
+// Wiring (module pin -> ESP32-C6 GPIO):
+//   VCC      -> 3V3
+//   GND      -> GND
+//   DIN/MOSI -> GPIO 7
+//   CLK/SCLK -> GPIO 6
+//   CS       -> GPIO 10
+//   DC       -> GPIO 2
+//   RST      -> GPIO 3
+//   BL       -> GPIO 11
+//   TP_SDA   -> GPIO 22   (touch, only on the touch version of the module)
+//   TP_SCL   -> GPIO 23
+//   TP_INT   -> GPIO 18
+//   TP_RST   -> GPIO 19
+// For the module without touch, set the four TP/I2C pins below to -1.
+
+// screen configs
+#define SCREEN_WIDTH 240
+#define SCREEN_HEIGHT 240
+#define OFFSET_X 0
+#define OFFSET_Y 0
+#define RGB_ORDER false
+
+// touch (CST816S, I2C address 0x15), -1 = module without touch
+#define I2C_SDA 22
+#define I2C_SCL 23
+#define TP_INT 18
+#define TP_RST 19
+
+// display
+#define SPI SPI2_HOST
+#define SPI_WRITE_FREQ 40000000 // safe for jumper wires, up to 80000000 with short connections
+
+#define SCLK 6
+#define MOSI 7
+#define MISO -1
+#define DC 2
+#define CS 10
+#define RST 3
+
+#define BL 11
+
+#define BUZZER_PIN -1
+
+#define LV_BUFFER_SIZE (SCREEN_WIDTH * 40)
+
 #elif ESPS3_1_28
 
 // screen configs

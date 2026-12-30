@@ -34,6 +34,7 @@
 #include "main.h"
 #include <Preferences.h>
 #include "hud_ui.h"
+#include "ui_scale.hpp"
 #include <NimBLEDevice.h>
 #include <Timber.h>
 
@@ -83,6 +84,8 @@ static uint32_t lastSlow = 0;   // fuel, temp
 const uint32_t FAST_INTERVAL = 100;    // 0.1 seconds
 const uint32_t MEDIUM_INTERVAL = 1000; // 1 second
 const uint32_t SLOW_INTERVAL = 10000;  // 10 seconds
+
+const int FUEL_TANK_LITRES = 35; // tank size used to convert fuel level % to litres
 
 /* OBD UUIDs (16-bit, vendor specific) */
 static NimBLEUUID OBD_SERVICE_UUID("FFF0");
@@ -181,7 +184,7 @@ void parseObd(const uint8_t *data, size_t len)
     uint8_t A = hexToByte(data[6], data[7]);
     float fuel = (A * 100.0f) / 255.0f;
     Timber.i("Fuel: %.1f %%\n", fuel);
-    int litres = fuel * 50 / 100; // Assuming 50L tank
+    int litres = fuel * FUEL_TANK_LITRES / 100;
     LVGL_EXEC(lv_subject_set_int(&fuel_capacity, litres));
     break;
   }
@@ -540,6 +543,10 @@ void setup()
 
   hud_ui_init("");
 
+#if SCREEN_WIDTH < UI_DESIGN_WIDTH
+  ui_use_small_fonts();
+#endif
+
   // lv_subject_set_int(&settings_rotation, rotation);
   lv_subject_set_int(&settings_brightness, brightness);
   lv_subject_set_int(&settings_hud, hud);
@@ -553,6 +560,12 @@ void setup()
   boot_screen = boot_create();
   dashboard_screen = dashboard_create();
   settings_screen = settings_create();
+
+#if SCREEN_WIDTH < UI_DESIGN_WIDTH
+  ui_scale_tree(boot_screen, SCREEN_WIDTH);
+  ui_scale_tree(dashboard_screen, SCREEN_WIDTH);
+  ui_scale_tree(settings_screen, SCREEN_WIDTH);
+#endif
 
   lv_obj_t *settings_back = lv_obj_find_by_name(settings_screen, "settings_back");
   if (settings_back)

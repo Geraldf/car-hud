@@ -59,7 +59,7 @@ extern lv_font_t * roboto_bold_150;
  * Images
  *----------------*/
 
-extern const void * subaru_logo;
+extern const void * fiat_logo;
 extern const void * rotation;
 extern const void * brightness;
 extern const void * hud;
